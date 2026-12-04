@@ -21,13 +21,13 @@ export function NoteList({
   return (
     <div className="flex h-full flex-col">
       <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span className="text-[0.8125rem] font-medium text-ink-secondary tabular-nums">
+        <span className="font-mono-label text-[0.8125rem] font-medium text-ink-secondary">
           {notes.length.toLocaleString()} {notes.length === 1 ? 'note' : 'notes'}
         </span>
         <button
           type="button"
           onClick={onCreateNote}
-          className="pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-sm)] bg-accent px-3 text-[0.8125rem] font-medium text-accent-fg hover:bg-accent-hover md:min-h-[32px]"
+          className="pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-accent px-4 text-[0.8125rem] font-semibold text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)] hover:bg-accent-hover md:min-h-[34px]"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           <span>New note</span>

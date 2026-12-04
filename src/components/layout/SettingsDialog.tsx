@@ -95,19 +95,19 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
         <Dialog.Backdrop className="fixed inset-0 z-40 bg-scrim transition-opacity duration-200 data-[ending-style]:duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
         <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-md)] border border-hairline bg-surface p-6 text-ink shadow-xl transition-[transform,opacity] duration-200 ease-[var(--ease-out)] data-[ending-style]:duration-150 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 motion-reduce:data-[starting-style]:scale-100 motion-reduce:data-[ending-style]:scale-100">
           <div className="flex items-center justify-between gap-4">
-            <Dialog.Title className="text-[1rem] font-semibold tracking-[-0.015em] text-ink">
+            <Dialog.Title className="text-[1.125rem] font-bold tracking-[-0.02em] text-ink">
               Settings
             </Dialog.Title>
             <Dialog.Close
               aria-label="Close settings"
-              className="pressable hover-surface inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] text-ink-secondary md:h-9 md:w-9"
+              className="pressable hover-surface inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline text-ink-secondary md:h-9 md:w-9"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </Dialog.Close>
           </div>
 
           <Dialog.Description className="mt-1 text-[0.8125rem] text-ink-secondary">
-            All data stays in your browser. Export a JSON backup anytime.
+            Local-only storage in your browser. Export or restore a JSON snapshot anytime.
           </Dialog.Description>
 
           <div className="mt-6 space-y-5">
@@ -118,7 +118,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
               <div
                 role="radiogroup"
                 aria-label="Appearance"
-                className="mt-2 grid grid-cols-3 gap-1 rounded-[var(--radius-sm)] border border-hairline bg-canvas p-1"
+                className="mt-2 grid grid-cols-3 gap-1 rounded-full border border-hairline bg-canvas p-1"
               >
                 {THEME_OPTIONS.map((option) => {
                   const active = preferences.theme === option.value;
@@ -130,9 +130,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                       aria-checked={active}
                       onClick={() => setTheme(option.value)}
                       className={cn(
-                        'pressable min-h-[44px] rounded-[var(--radius-xs)] px-3 text-[0.875rem] font-medium transition-colors duration-150 md:min-h-[34px]',
+                        'pressable min-h-[44px] rounded-full px-3 text-[0.875rem] font-semibold transition-colors duration-150 md:min-h-[34px]',
                         active
-                          ? 'bg-surface text-ink shadow-xs'
+                          ? 'bg-accent text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]'
                           : 'text-ink-secondary hover:text-ink'
                       )}
                     >
@@ -150,7 +150,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
               <div
                 role="radiogroup"
                 aria-label="Week starts on"
-                className="mt-2 grid grid-cols-2 gap-1 rounded-[var(--radius-sm)] border border-hairline bg-canvas p-1"
+                className="mt-2 grid grid-cols-2 gap-1 rounded-full border border-hairline bg-canvas p-1"
               >
                 {[
                   { value: 0 as const, label: 'Sunday' },
@@ -165,9 +165,9 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                       aria-checked={active}
                       onClick={() => setWeekStartsOn(option.value)}
                       className={cn(
-                        'pressable min-h-[44px] rounded-[var(--radius-xs)] px-3 text-[0.875rem] font-medium transition-colors duration-150 md:min-h-[34px]',
+                        'pressable min-h-[44px] rounded-full px-3 text-[0.875rem] font-semibold transition-colors duration-150 md:min-h-[34px]',
                         active
-                          ? 'bg-surface text-ink shadow-xs'
+                          ? 'bg-accent text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]'
                           : 'text-ink-secondary hover:text-ink'
                       )}
                     >
@@ -186,7 +186,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 <button
                   type="button"
                   onClick={handleExport}
-                  className="pressable hover-surface inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-hairline bg-surface px-3 text-[0.875rem] font-medium text-ink md:min-h-[38px]"
+                  className="pressable hover-surface inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 text-[0.875rem] font-semibold text-ink md:min-h-[38px]"
                 >
                   <Download className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
                   Export JSON
@@ -194,7 +194,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="pressable hover-surface inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-hairline bg-surface px-3 text-[0.875rem] font-medium text-ink md:min-h-[38px]"
+                  className="pressable hover-surface inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-4 text-[0.875rem] font-semibold text-ink md:min-h-[38px]"
                 >
                   <Upload className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
                   Import JSON
@@ -211,10 +211,10 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
 
               {pendingImport && (
                 <div className="mt-3 rounded-[var(--radius-sm)] border border-hairline bg-canvas p-3 text-[0.8125rem]">
-                  <p className="break-words [overflow-wrap:anywhere] font-medium text-ink">
+                  <p className="break-words [overflow-wrap:anywhere] font-semibold text-ink">
                     Replace current data with {pendingImport.filename}?
                   </p>
-                  <p className="mt-1 text-ink-secondary tabular-nums">
+                  <p className="font-mono-label mt-1 text-ink-secondary">
                     {pendingImport.data.tasks.length.toLocaleString()}{' '}
                     {pendingImport.data.tasks.length === 1 ? 'task' : 'tasks'},{' '}
                     {pendingImport.data.notes.length.toLocaleString()}{' '}
@@ -226,14 +226,14 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                     <button
                       type="button"
                       onClick={() => setPendingImport(null)}
-                      className="pressable hover-surface min-h-[44px] rounded-[var(--radius-xs)] px-3 text-[0.875rem] font-medium text-ink-secondary md:min-h-[34px]"
+                      className="pressable hover-surface min-h-[44px] rounded-full px-4 text-[0.875rem] font-medium text-ink-secondary md:min-h-[34px]"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={confirmImport}
-                      className="pressable min-h-[44px] rounded-[var(--radius-xs)] bg-accent px-3 text-[0.875rem] font-medium text-accent-fg hover:bg-accent-hover md:min-h-[34px]"
+                      className="pressable min-h-[44px] rounded-full bg-accent px-4 text-[0.875rem] font-semibold text-accent-fg hover:bg-accent-hover md:min-h-[34px]"
                     >
                       Replace data
                     </button>
@@ -255,7 +255,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                       onOpenChange(false);
                       toast('Loaded 500-task worst-case fixture');
                     }}
-                    className="pressable hover-surface min-h-[44px] rounded-[var(--radius-sm)] border border-hairline bg-surface px-3 text-[0.8125rem] font-medium text-ink md:min-h-[34px]"
+                    className="pressable hover-surface min-h-[44px] rounded-full border border-hairline bg-surface px-3.5 text-[0.8125rem] font-medium text-ink md:min-h-[34px]"
                   >
                     Load 500 + worst case
                   </button>
@@ -269,7 +269,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                       onOpenChange(false);
                       toast('Cleared all data');
                     }}
-                    className="pressable hover-surface min-h-[44px] rounded-[var(--radius-sm)] border border-hairline bg-surface px-3 text-[0.8125rem] font-medium text-danger md:min-h-[34px]"
+                    className="pressable hover-surface min-h-[44px] rounded-full border border-hairline bg-surface px-3.5 text-[0.8125rem] font-medium text-danger md:min-h-[34px]"
                   >
                     Reset empty
                   </button>

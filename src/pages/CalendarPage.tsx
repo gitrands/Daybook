@@ -139,9 +139,9 @@ export function CalendarPage() {
   const monthKey = formatYearMonthKey(viewMonth.year, viewMonth.monthIndex);
 
   return (
-    <div className="mx-auto w-full max-w-[1160px] px-4 py-6 md:px-8 md:py-8">
+    <div className="mx-auto w-full max-w-[1200px] px-4 py-6 md:px-8 md:py-9">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[1.5rem] font-semibold tracking-[-0.025em] text-ink">
+        <h1 className="text-[1.75rem] font-bold tracking-[-0.03em] text-ink">
           Calendar
         </h1>
 
@@ -156,7 +156,7 @@ export function CalendarPage() {
           <button
             type="button"
             onClick={handleJumpToday}
-            className="pressable hover-surface min-h-[44px] rounded-[var(--radius-sm)] border border-hairline bg-surface px-3 text-[0.8125rem] font-medium text-ink md:min-h-[36px]"
+            className="pressable hover-surface min-h-[44px] rounded-full border border-hairline bg-surface px-4 text-[0.8125rem] font-semibold text-ink md:min-h-[36px]"
           >
             Today
           </button>
@@ -165,7 +165,7 @@ export function CalendarPage() {
             type="button"
             aria-label="Previous month"
             onClick={() => handleShiftMonth(-1)}
-            className="pressable hover-surface inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-hairline bg-surface text-ink-secondary md:h-9 md:w-9"
+            className="pressable hover-surface inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary md:h-9 md:w-9"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -174,7 +174,7 @@ export function CalendarPage() {
             type="button"
             aria-label="Next month"
             onClick={() => handleShiftMonth(1)}
-            className="pressable hover-surface inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] border border-hairline bg-surface text-ink-secondary md:h-9 md:w-9"
+            className="pressable hover-surface inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary md:h-9 md:w-9"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -206,9 +206,9 @@ export function CalendarPage() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[0.8125rem] text-ink-secondary">
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-[0.8125rem] text-ink-secondary">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-dot-task" aria-hidden="true" />
               Tasks
             </span>
             <span className="inline-flex items-center gap-1.5">

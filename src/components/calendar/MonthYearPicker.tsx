@@ -50,7 +50,7 @@ export function MonthYearPicker({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         aria-label={`Choose month and year, currently ${formatMonthYear(year, monthIndex)}`}
-        className="pressable hover-surface inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 text-[1rem] font-semibold tracking-[-0.015em] text-ink md:min-h-[36px]"
+        className="pressable hover-surface inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 text-[0.9375rem] font-semibold tracking-[-0.02em] text-ink md:min-h-[36px]"
       >
         <span className="tabular-nums">{formatMonthYear(year, monthIndex)}</span>
         <ChevronDown
@@ -119,9 +119,9 @@ export function MonthYearPicker({
                     type="button"
                     onClick={() => handleSelectMonth(idx)}
                     className={cn(
-                      'pressable min-h-[44px] rounded-[var(--radius-xs)] px-2 text-[0.875rem] font-medium transition-colors duration-150 md:min-h-[34px]',
+                      'pressable min-h-[44px] rounded-full px-2 text-[0.875rem] font-semibold transition-colors duration-150 md:min-h-[34px]',
                       isSelected
-                        ? 'bg-accent text-accent-fg'
+                        ? 'bg-accent text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]'
                         : 'hover-surface text-ink-secondary hover:text-ink'
                     )}
                   >
@@ -138,7 +138,7 @@ export function MonthYearPicker({
                   onJumpToday();
                   setOpen(false);
                 }}
-                className="pressable hover-surface flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-xs)] text-[0.8125rem] font-medium text-accent md:min-h-[32px]"
+                className="pressable hover-surface flex min-h-[44px] w-full items-center justify-center rounded-full bg-canvas text-[0.8125rem] font-semibold text-ink md:min-h-[32px]"
               >
                 Jump to today
               </button>

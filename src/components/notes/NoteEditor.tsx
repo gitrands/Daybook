@@ -36,11 +36,11 @@ export function NoteEditor({
               <span className="max-w-[140px] truncate">{sectionName}</span>
             </button>
           )}
-          <span className="hidden truncate text-[0.8125rem] text-ink-secondary md:inline">
+          <span className="hidden truncate text-[0.8125rem] font-medium text-ink-secondary md:inline">
             {sectionName}
           </span>
           {updatedLocal && (
-            <span className="text-[0.8125rem] text-ink-muted tabular-nums">
+            <span className="font-mono-label text-[0.8125rem] text-ink-muted">
               {formatShortLocalDate(updatedLocal, today)}
             </span>
           )}
@@ -50,13 +50,13 @@ export function NoteEditor({
           type="button"
           onClick={() => onDelete(note)}
           aria-label="Delete note"
-          className="pressable hover-surface inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-ink-secondary hover:text-danger md:h-9 md:w-9"
+          className="pressable hover-surface inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-secondary hover:text-danger md:h-9 md:w-9"
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="mt-4 flex flex-1 flex-col max-w-[65ch]">
+      <div className="mt-5 flex max-w-[65ch] flex-1 flex-col">
         <input
           type="text"
           dir="auto"
@@ -64,7 +64,7 @@ export function NoteEditor({
           onChange={(e) => updateNote(note.id, { title: e.target.value })}
           placeholder="Note title"
           aria-label="Note title"
-          className="w-full bg-transparent text-[1.125rem] font-semibold tracking-[-0.015em] text-ink placeholder:text-ink-muted focus:outline-none"
+          className="w-full bg-transparent text-[1.25rem] font-bold tracking-[-0.025em] text-ink placeholder:text-ink-muted focus:outline-none"
         />
 
         <textarea

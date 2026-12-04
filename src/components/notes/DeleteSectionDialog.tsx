@@ -47,14 +47,14 @@ export function DeleteSectionDialog({
             <button
               type="button"
               onClick={onCancel}
-              className="pressable hover-surface min-h-[44px] rounded-[var(--radius-sm)] border border-hairline bg-surface px-4 text-[0.875rem] font-medium text-ink md:min-h-[36px]"
+              className="pressable hover-surface min-h-[44px] rounded-full border border-hairline bg-surface px-4 text-[0.875rem] font-medium text-ink md:min-h-[36px]"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={onConfirm}
-              className="pressable min-h-[44px] rounded-[var(--radius-sm)] bg-danger px-4 text-[0.875rem] font-medium text-white hover:opacity-90 md:min-h-[36px]"
+              className="pressable min-h-[44px] rounded-full bg-danger px-4 text-[0.875rem] font-semibold text-white hover:opacity-90 md:min-h-[36px]"
             >
               Delete section
             </button>

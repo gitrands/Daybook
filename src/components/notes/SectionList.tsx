@@ -119,19 +119,24 @@ export function SectionList({
             <div
               key={section.id}
               className={cn(
-                'group flex items-center gap-1 rounded-[var(--radius-sm)] pr-1 transition-colors duration-150',
+                'group flex items-center gap-1 rounded-full pr-1.5 transition-colors duration-150',
                 active
-                  ? 'bg-accent-subtle text-accent'
+                  ? 'bg-accent text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]'
                   : 'hover-surface text-ink-secondary hover:text-ink'
               )}
             >
               <button
                 type="button"
                 onClick={() => onSelectSection(section.id)}
-                className="flex min-h-[38px] min-w-0 flex-1 items-center justify-between gap-2 px-2.5 py-1.5 text-left text-[0.875rem] font-medium"
+                className="flex min-h-[38px] min-w-0 flex-1 items-center justify-between gap-2 px-3.5 py-1.5 text-left text-[0.875rem] font-semibold"
               >
                 <span dir="auto" className="min-w-0 truncate">{section.name}</span>
-                <span className="shrink-0 text-[0.8125rem] text-ink-muted tabular-nums">
+                <span
+                  className={cn(
+                    'font-mono-label shrink-0 text-[0.8125rem]',
+                    active ? 'text-accent-fg/75' : 'text-ink-muted'
+                  )}
+                >
                   {count.toLocaleString()}
                 </span>
               </button>

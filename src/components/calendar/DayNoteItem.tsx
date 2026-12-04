@@ -82,7 +82,7 @@ export function DayNoteItem({ dayNote }: DayNoteItemProps) {
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="pressable hover-surface min-h-[44px] rounded-[var(--radius-xs)] px-3 text-[0.8125rem] font-medium text-ink-secondary md:min-h-[32px]"
+            className="pressable hover-surface min-h-[44px] rounded-full px-3.5 text-[0.8125rem] font-medium text-ink-secondary md:min-h-[32px]"
           >
             Cancel
           </button>
@@ -90,7 +90,7 @@ export function DayNoteItem({ dayNote }: DayNoteItemProps) {
             type="button"
             disabled={!body.trim() && !title.trim()}
             onClick={handleSave}
-            className="pressable min-h-[44px] rounded-[var(--radius-xs)] bg-accent px-3 text-[0.8125rem] font-medium text-accent-fg hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted md:min-h-[32px]"
+            className="pressable min-h-[44px] rounded-full bg-accent px-4 text-[0.8125rem] font-semibold text-accent-fg hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted md:min-h-[32px]"
           >
             Save
           </button>

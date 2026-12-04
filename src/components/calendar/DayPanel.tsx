@@ -145,7 +145,7 @@ function DayPanelBody({
             <button
               type="button"
               onClick={() => setComposerOpen(true)}
-              className="pressable hover-surface inline-flex min-h-[44px] items-center gap-1 rounded-[var(--radius-xs)] px-2.5 text-[0.8125rem] font-medium text-accent md:min-h-[32px]"
+              className="pressable hover-surface inline-flex min-h-[44px] items-center gap-1 rounded-full border border-hairline bg-canvas px-3 text-[0.8125rem] font-semibold text-ink md:min-h-[32px]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Add day note</span>
@@ -183,14 +183,14 @@ function DayPanelBody({
                   setNoteTitle('');
                   setNoteBody('');
                 }}
-                className="pressable hover-surface min-h-[44px] rounded-[var(--radius-xs)] px-3 text-[0.8125rem] font-medium text-ink-secondary md:min-h-[32px]"
+                className="pressable hover-surface min-h-[44px] rounded-full px-3.5 text-[0.8125rem] font-medium text-ink-secondary md:min-h-[32px]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!noteBody.trim() && !noteTitle.trim()}
-                className="pressable min-h-[44px] rounded-[var(--radius-xs)] bg-accent px-3 text-[0.8125rem] font-medium text-accent-fg hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted md:min-h-[32px]"
+                className="pressable min-h-[44px] rounded-full bg-accent px-4 text-[0.8125rem] font-semibold text-accent-fg hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted md:min-h-[32px]"
               >
                 Save note
               </button>
@@ -250,15 +250,15 @@ export function DayPanel({ date, today, onClose }: DayPanelProps) {
           transform: reduceMotion ? 'translateX(0px)' : 'translateX(12px)',
           transition: TRANSITION_PANEL_EXIT,
         }}
-        className="w-full shrink-0 rounded-[var(--radius-md)] border border-hairline bg-canvas p-5 md:w-[380px] lg:w-[420px]"
+        className="w-full shrink-0 rounded-[var(--radius-md)] border border-hairline bg-surface p-5 md:w-[390px] lg:w-[430px]"
       >
         <div className="flex items-start justify-between gap-3 border-b border-hairline pb-4">
           <div className="min-w-0">
-            <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-ink">
+            <h2 className="text-[1.0625rem] font-bold tracking-[-0.02em] text-ink">
               {heading.primary}
             </h2>
             {heading.relative && (
-              <p className="mt-0.5 text-[0.8125rem] font-medium text-accent">
+              <p className="mt-1 inline-block rounded-full bg-accent px-2.5 py-0.5 text-[0.8125rem] font-semibold text-accent-fg">
                 {heading.relative}
               </p>
             )}
@@ -267,7 +267,7 @@ export function DayPanel({ date, today, onClose }: DayPanelProps) {
             type="button"
             onClick={onClose}
             aria-label="Close day panel"
-            className="pressable hover-surface inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-ink-secondary"
+            className="pressable hover-surface inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline text-ink-secondary"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -295,7 +295,7 @@ export function DayPanel({ date, today, onClose }: DayPanelProps) {
             style={{
               paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
             }}
-            className="flex max-h-[88dvh] w-full flex-col rounded-t-[var(--radius-lg)] border-t border-hairline bg-canvas text-ink shadow-2xl [transform:translateY(var(--drawer-swipe-movement-y,0px))] transition-transform duration-250 ease-[var(--ease-drawer)] data-[ending-style]:duration-200 data-[starting-style]:[transform:translateY(100%)] data-[ending-style]:[transform:translateY(100%)] data-[swiping]:transition-none motion-reduce:transition-opacity motion-reduce:data-[starting-style]:[transform:translateY(0px)] motion-reduce:data-[ending-style]:[transform:translateY(0px)] motion-reduce:data-[starting-style]:opacity-0 motion-reduce:data-[ending-style]:opacity-0"
+            className="flex max-h-[88dvh] w-full flex-col rounded-t-[var(--radius-lg)] border-t border-hairline bg-surface text-ink shadow-2xl [transform:translateY(var(--drawer-swipe-movement-y,0px))] transition-transform duration-250 ease-[var(--ease-drawer)] data-[ending-style]:duration-200 data-[starting-style]:[transform:translateY(100%)] data-[ending-style]:[transform:translateY(100%)] data-[swiping]:transition-none motion-reduce:transition-opacity motion-reduce:data-[starting-style]:[transform:translateY(0px)] motion-reduce:data-[ending-style]:[transform:translateY(0px)] motion-reduce:data-[starting-style]:opacity-0 motion-reduce:data-[ending-style]:opacity-0"
           >
             <div className="flex justify-center pt-2.5 pb-1">
               <div className="h-1 w-10 rounded-full bg-border-strong" aria-hidden="true" />
@@ -303,18 +303,18 @@ export function DayPanel({ date, today, onClose }: DayPanelProps) {
 
             <div className="flex items-start justify-between gap-3 border-b border-hairline px-4 pb-3 pt-1">
               <div className="min-w-0">
-                <Drawer.Title className="text-[1rem] font-semibold tracking-[-0.015em] text-ink">
+                <Drawer.Title className="text-[1.0625rem] font-bold tracking-[-0.02em] text-ink">
                   {heading.primary}
                 </Drawer.Title>
                 {heading.relative && (
-                  <p className="mt-0.5 text-[0.8125rem] font-medium text-accent">
+                  <p className="mt-1 inline-block rounded-full bg-accent px-2.5 py-0.5 text-[0.8125rem] font-semibold text-accent-fg">
                     {heading.relative}
                   </p>
                 )}
               </div>
               <Drawer.Close
                 aria-label="Close day panel"
-                className="pressable hover-surface inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-ink-secondary"
+                className="pressable hover-surface inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline text-ink-secondary"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </Drawer.Close>

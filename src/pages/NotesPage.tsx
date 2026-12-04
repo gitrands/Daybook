@@ -175,12 +175,12 @@ export function NotesPage() {
 
   if (orderedSections.length === 0) {
     return (
-      <div className="mx-auto w-full max-w-[920px] px-4 py-6 md:px-8 md:py-8">
-        <h1 className="text-[1.5rem] font-semibold tracking-[-0.025em] text-ink">
+      <div className="mx-auto w-full max-w-[880px] px-4 py-6 md:px-8 md:py-9">
+        <h1 className="text-[1.75rem] font-bold tracking-[-0.03em] text-ink">
           Notes
         </h1>
-        <div className="mt-6 rounded-[var(--radius-md)] border border-hairline bg-surface p-6 text-center">
-          <p className="text-[0.875rem] text-ink-secondary">
+        <div className="mt-6 rounded-[var(--radius-md)] border border-hairline bg-surface p-8 text-center">
+          <p className="text-[0.875rem] font-medium text-ink">
             Create your first section to organize notes.
           </p>
           <form
@@ -193,12 +193,12 @@ export function NotesPage() {
               onChange={(e) => setFirstSectionName(e.target.value)}
               placeholder="e.g., Work, Personal, Reading"
               aria-label="Section name"
-              className="min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-sm)] border border-hairline bg-canvas px-3 text-base text-ink placeholder:text-ink-muted focus:border-border-strong focus:outline-none md:min-h-[38px] md:text-[0.875rem]"
+              className="min-h-[44px] min-w-0 flex-1 rounded-full border border-hairline bg-canvas px-4 text-base text-ink placeholder:text-ink-muted focus:border-border-strong focus:outline-none md:min-h-[38px] md:text-[0.875rem]"
             />
             <button
               type="submit"
               disabled={!firstSectionName.trim()}
-              className="pressable min-h-[44px] shrink-0 rounded-[var(--radius-sm)] bg-accent px-4 text-[0.875rem] font-medium text-accent-fg hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted md:min-h-[38px]"
+              className="pressable min-h-[44px] shrink-0 rounded-full bg-accent px-5 text-[0.875rem] font-semibold text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)] hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-ink-muted md:min-h-[38px]"
             >
               Create
             </button>
@@ -209,8 +209,8 @@ export function NotesPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1160px] px-4 py-6 md:px-8 md:py-8">
-      <h1 className="text-[1.5rem] font-semibold tracking-[-0.025em] text-ink">
+    <div className="mx-auto w-full max-w-[1200px] px-4 py-6 md:px-8 md:py-9">
+      <h1 className="text-[1.75rem] font-bold tracking-[-0.03em] text-ink">
         Notes
       </h1>
 

@@ -14,15 +14,15 @@ export function ThemeSync() {
         theme === 'dark' || (theme === 'system' && mql.matches);
       root.classList.toggle('dark', isDark);
 
-      const bgColor = isDark ? '#101214' : '#f7f8fa';
+      const bgColor = isDark ? '#0e0f0e' : '#f0f0f0';
       const metas = document.querySelectorAll('meta[name="theme-color"]');
       metas.forEach((meta) => {
         if (theme === 'system') {
           const media = meta.getAttribute('media');
           if (media?.includes('dark')) {
-            meta.setAttribute('content', '#101214');
+            meta.setAttribute('content', '#0e0f0e');
           } else if (media?.includes('light')) {
-            meta.setAttribute('content', '#f7f8fa');
+            meta.setAttribute('content', '#f0f0f0');
           }
         } else {
           meta.setAttribute('content', bgColor);

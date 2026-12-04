@@ -168,7 +168,7 @@ export function MonthGrid({
         role="row"
         className={cn(
           'grid grid-cols-7',
-          compact ? 'mb-1' : 'border-b border-hairline bg-canvas'
+          compact ? 'mb-1.5' : 'border-b border-hairline bg-canvas/70'
         )}
       >
         {weekdays.map((day) => (
@@ -176,8 +176,8 @@ export function MonthGrid({
             key={day}
             role="columnheader"
             className={cn(
-              'text-center text-[0.8125rem] font-medium text-ink-secondary',
-              compact ? 'py-1' : 'py-2'
+              'font-mono-label text-center text-[0.8125rem] font-medium text-ink-secondary',
+              compact ? 'py-1' : 'py-2.5'
             )}
           >
             {compact ? day.slice(0, 2) : day}
@@ -237,20 +237,20 @@ export function MonthGrid({
                 'pressable relative flex flex-col items-center justify-between transition-colors duration-150 focus-visible:z-10',
                 compact
                   ? 'min-h-[44px] rounded-[var(--radius-xs)] px-1 py-1.5'
-                  : 'min-h-[54px] p-1.5 text-left md:min-h-[82px] md:items-start md:p-2',
-                !inCurrentMonth && (compact ? 'text-ink-muted' : 'bg-muted-bg/60 text-ink-muted'),
+                  : 'min-h-[56px] p-1.5 text-left md:min-h-[86px] md:items-start md:p-2.5',
+                !inCurrentMonth && (compact ? 'text-ink-muted' : 'bg-muted-bg/70 text-ink-muted'),
                 inCurrentMonth && 'text-ink',
                 isSelected
-                  ? 'bg-accent-subtle ring-1 ring-inset ring-accent'
+                  ? 'bg-accent-subtle ring-2 ring-inset ring-ink dark:ring-accent'
                   : 'hover-surface'
               )}
             >
               <span
                 className={cn(
                   'inline-flex h-7 w-7 items-center justify-center rounded-full text-[0.875rem] tabular-nums',
-                  isToday && 'bg-accent font-semibold text-accent-fg',
-                  !isToday && isSelected && 'font-semibold text-accent',
-                  !isToday && !isSelected && inCurrentMonth && 'font-medium'
+                  isToday && 'bg-accent font-bold text-accent-fg shadow-[inset_0_0_0_1px_rgba(0,0,0,0.1)]',
+                  !isToday && isSelected && 'font-bold text-ink',
+                  !isToday && !isSelected && inCurrentMonth && 'font-semibold'
                 )}
               >
                 {dayNumber}
@@ -267,7 +267,7 @@ export function MonthGrid({
                   <span
                     className={cn(
                       'h-1.5 w-1.5 rounded-full',
-                      hasIncomplete ? 'bg-accent' : 'bg-ink-muted'
+                      hasIncomplete ? 'bg-dot-task' : 'bg-ink-muted'
                     )}
                   />
                 )}
