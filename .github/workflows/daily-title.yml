@@ -2,7 +2,7 @@ name: Daily README title
 
 on:
   schedule:
-    - cron: '30 3 * * *' # 09:00 Asia/Kolkata
+    - cron: '30 9 * * *' # 15:00 Asia/Kolkata
   workflow_dispatch:
 
 permissions:
