@@ -1,0 +1,73 @@
+name: Daily README title
+
+on:
+  schedule:
+    - cron: '30 3 * * *' # 09:00 Asia/Kolkata
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-readme-title
+
+jobs:
+  retitle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: README.md
+          sparse-checkout-cone-mode: false
+
+      - name: Set today's title
+        run: |
+          titles=(
+            "one page per day"
+            "plan it, then do it"
+            "today's list, today"
+            "notes that stay with you"
+            "small steps, logged"
+            "your data, your browser"
+            "a calm place for tasks"
+            "write it down first"
+            "one thing at a time"
+            "the day at a glance"
+            "keep the thread"
+            "less tabs, more done"
+            "a desk for your thoughts"
+            "dates, tasks and notes"
+            "start where you are"
+            "close the loop"
+            "quiet by design"
+            "offline memory, online habits"
+            "what matters today"
+            "capture now, sort later"
+            "a tidy week begins here"
+            "finish before adding"
+            "your day, on one screen"
+            "no account needed"
+            "lists with a calendar"
+            "write, plan, review"
+            "yesterday is done"
+            "make room to think"
+            "the next small task"
+            "export early, export often"
+            "end the day clear"
+          )
+
+          # Day number in IST, so each date gets the next title in the list.
+          day=$(( ($(date +%s) + 19800) / 86400 ))
+          title="# Daybook: ${titles[$(( day % ${#titles[@]} ))]}"
+
+          sed -i "1s|^# .*|$title|" README.md
+
+          if git diff --quiet -- README.md; then
+            echo "Title already set for today."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update README title" -- README.md
+          git push
