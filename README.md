@@ -1,4 +1,4 @@
-# Daybook
+# Daybook: start where you are
 
 A local-only personal workspace for notes, tasks and a calendar.
 
