@@ -1,4 +1,4 @@
-# Daybook: close the loop
+# Daybook: quiet by design
 
 A local-only personal workspace for notes, tasks and a calendar.
 
