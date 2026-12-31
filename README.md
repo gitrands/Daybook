@@ -1,4 +1,4 @@
-# Daybook: quiet by design
+# Daybook: offline memory, online habits
 
 A local-only personal workspace for notes, tasks and a calendar.
 
