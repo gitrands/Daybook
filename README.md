@@ -1,4 +1,4 @@
-# Daybook: offline memory, online habits
+# Daybook: what matters today
 
 A local-only personal workspace for notes, tasks and a calendar.
 
